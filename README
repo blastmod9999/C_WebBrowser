@@ -1,0 +1,80 @@
+//Nica Antonio-Ionut 313CA
+//////////////            Tema 1 – Liste dublu inlantuite, stive               /////////////////////////////////////
+
+
+
+//////////////Structuri////////
+Structurile stau la baza acestei probleme , majoritatea sunt din laboratoare , respectiv
+cele de la liste dublu / simplu inlantuite si modificate pentru a sustine codul curent
+
+
+////////Functii/////////////
+
+1. Functiile de free
+Acestea sunt primele deoarece sunt accesate din mai multe functii 
+acestea au la baza eliberarea unei liste simplu inlantuite pentru stiva
+respectiv lista de taburi
+
+
+2. Functia de creare a listei pt stiva 
+Aceasta este cea care creeaza linked list specifica stivei forward/back...
+
+3.dll_create este cea care se ocupa de creearea listei de tavburi si a santinelei
+lista dublu inlantuita
+
+4.Functia Add_tab 
+Aceasta este cea care adauga un tab il lista de taburi
+primeste un tab si il adauga in nod.
+
+5.Functia PRINT
+Aceasta afiseaza respectand cerinta , id ul tabului curent iar mai apoi pe celelate
+excluzandu l pe el , mai intai se face o cautare in lista de taburi , afisam de la el inainte dupa
+tabul curent se afiseaza in main inainte de apelarea functiei
+
+6.create_tab se ocupa de generarea unui tab cu alocarile necesare 
+respectiv alocarea stivelor forward/backward , verificarea memoriei, si atribuirea id urilor
+la inceput fiecare tab primeste pagina default.
+apoi este pasat la functia add_tab care se ocupa de adaugarea sa in lista de taburi.
+
+7.CLOSE Sterge din memorie tabul curent dar mai intai tine cont 
+de pozitia lui in lista , face legaturile intre prev si next 
+ca mai apoi sa isi ia free tabul eliminat impreuna cu stivele f/b
+
+8.OPEN este functia care deschide un tab dupa id specificat
+acesta il cauta in lista , dupa ce il gaseste 
+il seteaza ca fiind tab curent in browser b->current = temp->tab
+totodata aceasta functie ne ajuta sa ne dam seama daca exista tabul
+respectiv , prin ea verificam daca se poate executa operatiunea 
+PRINT_HISTORY <id>
+
+9.NEXT avanseaza cu un tab in lista de taburi 
+si tine cont de santinela si seteaza ca fiind curent
+pe urmatorul tab.
+
+10.PREV devanseaza in lista si tine cont de santinela
+si seteaza ca fiind curent pe cel de dinainte.
+
+11.PAGE , aceasta functie deschide o pagina intr un tab curent.
+intai se cauta pagina in array de pagini dupa id , apoi 
+se goleste stiva de forward a tabului curent deoarece 
+deschizand un tab acesta este cel mai nou 
+dupa golire se realoca deoarece stack_free sterge complet
+stiva din memorie.salvam apoi pagina curenta in backwardstack
+si setam pe cea noua ca fiind current_page in tabul deschis.
+
+12.PRINT_HISTORY , aceasta functie se ajuta de OPEN
+in main , daca exista tabul la care vrem sa ii printam 
+istoricul afisam , daca nu 403 Forbidden
+Se verifica daca nu cumva este doar pagina default deschisa
+si o afisam doar pe ea , in caz contrar 
+afisam in ordine stiva forward -> url curent -> backward.
+
+
+13.FORWARD , avanseaza la pagina din forwardstack
+verifica daca stiva nu e goala , apoi baga pagina curenta in backward
+scoate ultima pagina din stiva forward si o seteaza curenta ca mai apoi sa elimine
+memoria
+
+14.BACKWARD , devanseaza la pagina din backwarrdstack , se verifica daca nu e goala stiva
+apoi baga pagina curenta in forward . p scoate pe prima din backward , o seteaza curenta
+si elibereaza memoria
